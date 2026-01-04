@@ -1,6 +1,10 @@
 import { Fragment, useState } from 'react';
 import type { Place } from '../api/Place'
 import { search } from '../api/search';
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+
 
 interface LocationSearchProps {
     onPlaceClick: (place: Place) => void;
@@ -19,33 +23,48 @@ export default function LocationSearch({ onPlaceClick }: LocationSearchProps) {
     }
 
     return (
-        <div>
-            <form onSubmit={handleSubmit}>
-                <label htmlFor="term" className='font-bold'>Search</label>
-                <input className='border border-gray-300 rounded-md shadow-sm focus:border-indigo-500 px-4 py-2 w-full'
-                    id='term'
-                    value={term}
-                    onChange={e => setTerm(e.target.value)}
-                />
-            </form>
+        <div className="h-full flex flex-col p-4 bg-background border-r border-border">
+            <div className="mb-6 px-3">
+                <h1 className="text-xl font-bold mb-4">Location Search</h1>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="grid w-full items-center gap-1.5">
+                        <Label htmlFor="term">Search</Label>
+                        <div className="flex space-x-2">
+                            <Input
+                                id='term'
+                                value={term}
+                                onChange={e => setTerm(e.target.value)}
+                                placeholder="Search place..."
+                                className="bg-secondary/50"
+                            />
+                            <Button type="submit" variant="secondary">Search</Button>
+                        </div>
+                    </div>
+                </form>
+            </div>
 
-            <h1 className='font-bold mt-6'></h1>
-            <div className='grid grid-cols-[1fr_40px] gap-2 mt-2 items-center'>
-                {
-                    places.map((place) => {
-                        return <Fragment key={place.id}>
-                            <p className='text-sm'>{place.name}</p>
-                            <button
-                                className='bg-blue-500 text-xs text-white font-bold py-1 px-1 rounded'
-                                onClick={() => onPlaceClick(place)}
-                            >
-                                Go
-                            </button>
-                            <div className='border-b w-full col-span-2' />
-                        </Fragment>
-                    })
-                }
-
+            <div className="flex-1 overflow-auto px-3">
+                <div className="grid gap-2">
+                    {
+                        places.map((place) => {
+                            return <Fragment key={place.id}>
+                                <div className="flex items-center justify-between p-3 rounded-md border bg-card hover:bg-accent transition-colors">
+                                    <p className='text-sm font-medium'>{place.name}</p>
+                                    <Button
+                                        size="sm"
+                                        variant="secondary"
+                                        onClick={() => onPlaceClick(place)}
+                                    >
+                                        Go
+                                    </Button>
+                                </div>
+                            </Fragment>
+                        })
+                    }
+                    {places.length === 0 && term && (
+                        <p className="text-sm text-muted-foreground text-center py-4">No results found.</p>
+                    )}
+                </div>
             </div>
         </div>
     )

@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# Location Search App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a modern location search and mapping application developed using React and TypeScript. It utilizes OpenStreetMap and Nominatim API infrastructure to allow users to search for any location, list results, and view them on an interactive map. The interface is designed with **shadcn/ui** components and features a default **Dark Mode** theme.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+*   **Location Search:** Real-time location and address search via Nominatim API.
+*   **Interactive Map:** Display of selected locations on a map using Leaflet.js infrastructure.
+*   **Modern UI:** A stylish and user-friendly interface developed with shadcn/ui and Tailwind CSS.
+*   **Responsive Design:** Grid structure fully compatible with both mobile and desktop devices.
+*   **Dark Mode:** Eye-friendly dark theme design.
+*   **Custom Design:** Features a custom black marker icon on the map.
 
-## React Compiler
+## 🛠️ Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This project was built using the following technologies:
 
-## Expanding the ESLint configuration
+*   **[React](https://react.dev/)**: JavaScript library for building user interfaces.
+*   **[TypeScript](https://www.typescriptlang.org/)**: JavaScript superset providing type safety.
+*   **[Vite](https://vitejs.dev/)**: Fast and modern frontend development tool.
+*   **[Tailwind CSS](https://tailwindcss.com/)**: Utility-first CSS framework (v4).
+*   **[shadcn/ui](https://ui.shadcn.com/)**: Customizable and accessible UI components.
+*   **[React Leaflet](https://react-leaflet.js.org/)**: Leaflet map components for React.
+*   **[OpenStreetMap Nominatim](https://nominatim.org/)**: Location data and search service.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 Installation and Setup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Follow these steps to run the project in your local environment:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/username/location-search.git
+    cd location-search
+    ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+
+3.  **Start the development server:**
+    ```bash
+    npm run dev
+    ```
+
+4.  Navigate to `http://localhost:5173` in your browser to view the application.
+
+## 📂 Project Structure
+
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+src/
+├── api/              # API requests and type definitions (search.ts, Place.ts)
+├── components/       # React components
+│   ├── ui/           # shadcn/ui components (Button, Input, Card, etc.)
+│   ├── LocationSearch.tsx  # Search panel component
+│   └── Map.tsx             # Map component
+├── App.tsx           # Main application component and layout
+└── index.css         # Tailwind and global styles
 ```
